@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reaction Speed Game</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #111827;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .game {
+            text-align: center;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        #target {
+            background: #2563eb;
+            padding: 70px 20px;
+            border-radius: 15px;
+            margin: 25px 0;
+            cursor: pointer;
+            font-size: 22px;
+            font-weight: bold;
+            user-select: none;
+        }
+
+        button {
+            padding: 14px 30px;
+            background: #0d9488;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        #result {
+            font-size: 20px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="game">
+    <h1>Reaction Speed Test</h1>
+
+    <p>Test how fast your reactions are!</p>
+
+    <div id="target">
+        Press Start to Play
+    </div>
+
+    <button onclick="startGame()">Start Game</button>
+
+    <div id="result">Your score will appear here</div>
+</div>
+
+<script>
+    let startTime;
+    let timeout;
+    let state = "idle";
+
+    const target = document.getElementById("target");
+    const result = document.getElementById("result");
+
+    function startGame() {
+        clearTimeout(timeout);
+        state = "waiting";
+
+        target.style.background = "#dc2626";
+        target.innerText = "Wait for GREEN...";
+        result.innerText = "Get ready!";
+
+        const delay = Math.random() * 3000 + 2000;
+
+        timeout = setTimeout(() => {
+            state = "ready";
+            target.style.background = "#16a34a";
+            target.innerText = "CLICK NOW!";
+            startTime = Date.now();
+        }, delay);
+    }
+
+    target.addEventListener("click", () => {
+        if (state === "waiting") {
+            clearTimeout(timeout);
+            state = "idle";
+            target.innerText = "Too Early! Try Again";
+            target.style.background = "#dc2626";
+            result.innerText = "You clicked too soon!";
+        }
+        else if (state === "ready") {
+            const reactionTime = Date.now() - startTime;
+
+            state = "idle";
+            target.innerText = "Finished! Play Again";
+            target.style.background = "#2563eb";
+
+            result.innerText =
+                "Your reaction time: " + reactionTime + " ms";
+        }
+    });
+</script>
+
+</body>
+</html>
